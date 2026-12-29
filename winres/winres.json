@@ -1,0 +1,50 @@
+{
+  "RT_GROUP_ICON": {
+    "#1": {
+      "0000": [
+        "icone256.png",
+        "icone64.png",
+        "icone48.png",
+        "icone32.png",
+        "icone16.png"
+      ]
+    }
+  },
+  "RT_MANIFEST": {
+    "#1": {
+      "0409": {
+        "identity": {
+          "name": "ClonadorDeDisco",
+          "version": "2.0.0.0"
+        },
+        "description": "Clonador de Disco",
+        "minimum-os": "win10",
+        "execution-level": "requireAdministrator",
+        "dpi-awareness": "per monitor v2",
+        "long-path-aware": true
+      }
+    }
+  },
+  "RT_VERSION": {
+    "#1": {
+      "0000": {
+        "fixed": {
+          "file_version": "2.0.0.0",
+          "product_version": "2.0.0.0"
+        },
+        "info": {
+          "0416": {
+            "FileDescription": "Clonador de Disco",
+            "ProductName": "Clonador de Disco",
+            "FileVersion": "2.0",
+            "ProductVersion": "2.0",
+            "OriginalFilename": "ClonadorDeDisco.exe",
+            "CompanyName": "Paulo (pauloxphp)",
+            "LegalCopyright": "Copyright © 2026 Paulo (pauloxphp)",
+            "InternalName": "ClonadorDeDisco"
+          }
+        }
+      }
+    }
+  }
+}

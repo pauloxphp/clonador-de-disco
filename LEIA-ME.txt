@@ -1,0 +1,57 @@
+﻿CLONADOR DE DISCO 2.0
+Criado por Paulo (pauloxphp)
+
+Copia o disco do Windows em uso para outro disco (HD, SSD ou NVMe), sem desligar o PC.
+TODO O CONTEÚDO DO DISCO DE DESTINO É APAGADO.
+
+USO
+1. Ligue o disco novo no PC (interno ou por adaptador USB).
+2. Abra ClonadorDeDisco.exe. Se aparecer "O Windows protegeu o computador", clique em
+   Mais informações > Executar assim mesmo (o programa não tem assinatura digital paga).
+3. O disco do Windows já vem marcado como Origem. No disco novo, clique em Destino.
+4. Clique em Simular para testar sem gravar nada. Depois, Clonar disco e digite APAGAR.
+5. Desligue, retire o disco antigo e ligue só com o novo.
+6. Guarde o disco antigo intacto até confirmar que o novo funciona.
+
+COMO FUNCIONA
+- Congela os volumes com o VSS (recurso do próprio Windows). O que mudar depois não entra no clone.
+- Copia só a parte usada do disco e confere no final.
+- Destino maior: a partição do Windows é ampliada.
+- Destino menor: a partição do clone sai reduzida, desde que os dados caibam com 3 GB de sobra. O disco
+  antigo não é alterado. No final, o chkdsk do Windows confere o clone; se não conseguir, a conferência
+  acontece sozinha na primeira inicialização (deixe terminar).
+- Os discos em uso aparecem em escala: a parte mais forte da barra é o espaço ocupado.
+- Se cancelar ou falhar no meio, o destino fica vazio e a origem não é alterada.
+
+REAPROVEITAR O DISCO ANTIGO
+Só depois de confirmar que o novo funciona: deixe o novo como primeiro no boot da BIOS, religue o antigo e
+confira se o Windows em uso está no disco novo. O antigo aparece "Offline" no Gerenciamento de Disco:
+botão direito > Online, e então formate.
+
+PROBLEMAS
+- Tela azul INACCESSIBLE_BOOT_DEVICE (comum ao trocar SATA por NVMe): na tela de recuperação, vá em
+  Solução de Problemas > Opções avançadas > Configurações de Inicialização, entre uma vez em Modo de
+  Segurança e reinicie.
+- Não inicia: confira na BIOS se o disco novo é o primeiro da ordem de boot.
+- "NTFS da origem tem inconsistências": rode  chkdsk C: /f , reinicie e tente de novo.
+- Recuperação do Windows desativada no clone: no Prompt como administrador, rode  reagentc /enable
+- Outro erro: envie o arquivo clonador-DATA.log, criado ao lado do programa.
+
+CUIDADOS
+- Nunca ligue origem e clone ao mesmo tempo, no mesmo PC ou na mesma rede: são o mesmo computador, com o
+  mesmo nome e a mesma conta no domínio. Em servidor AD, isso pode corromper o domínio.
+- Não serve para instalar o mesmo Windows em vários PCs (para isso é preciso Sysprep).
+- BitLocker: o clone sai sem criptografia. Tenha a chave de recuperação em mãos e reative depois.
+
+NÃO SUPORTA
+Disco dinâmico, Espaços de Armazenamento, ReFS, partição estendida (MBR), discos com setores de tamanhos
+diferentes (512 e 4K) e Windows ARM.
+
+RECOMPILAR (opcional, com Go 1.27 ou mais novo, na pasta "fonte")
+go build -trimpath -ldflags "-s -w -H windowsgui" -o ClonadorDeDisco.exe .
+Para ver a tela com discos de mentira: acrescente  -tags demo
+
+CRÉDITOS
+Copyright (c) 2026 Paulo (pauloxphp).
+A parte que congela os volumes (VSS) foi adaptada do projeto restic, licença BSD de 2 cláusulas
+(texto em LICENCA-restic.txt).

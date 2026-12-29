@@ -1,0 +1,7 @@
+# programa compilado e pacotes (publique em Releases)
+dist/
+*.exe
+*.zip
+
+# registros têm modelo e série dos discos
+*.log
